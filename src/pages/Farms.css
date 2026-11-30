@@ -1,0 +1,155 @@
+/* Farms page */
+.farms-page {
+  padding: 28px;
+  text-align: left;
+}
+
+.farms-page h2 {
+  color: #294832;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.farms-page > p {
+  color: #6c786c;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.farms-page h3 {
+  color: #294832;
+  font-size: 1.25rem;
+  margin: 28px 0 18px;
+}
+
+/* Farm registration form */
+.farms-page form {
+  background: #fff;
+  border: 1px solid #e5e9e1;
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 35px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+}
+
+.farms-page form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.farms-page form label {
+  color: #344635;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.farms-page form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce4d8;
+  border-radius: 9px;
+  background: #fafcf9;
+  color: #344635;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.farms-page form input:focus {
+  border-color: #64815b;
+  box-shadow: 0 0 0 3px rgba(100, 129, 91, 0.12);
+}
+
+.farms-page form button {
+  width: fit-content;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #31583d;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.farms-page form button:hover {
+  background: #254631;
+}
+
+.farms-page form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Registered farm cards */
+.farms-page article {
+  background: #fff;
+  border: 1px solid #e5e9e1;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+}
+
+.farms-page article h4 {
+  color: #294832;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.farms-page article p {
+  color: #657363;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.farms-page article button {
+  padding: 9px 18px;
+  margin: 12px 10px 0 0;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.farms-page article button:first-of-type {
+  background: #eaf0e6;
+  color: #31583d;
+}
+
+.farms-page article button:first-of-type:hover {
+  background: #dce8d5;
+}
+
+.farms-page article button:last-of-type {
+  background: #fce9e7;
+  color: #a33328;
+}
+
+.farms-page article button:last-of-type:hover {
+  background: #f7d9d5;
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+  .farms-page {
+    padding: 16px;
+  }
+
+  .farms-page form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .farms-page form button {
+    width: 100%;
+  }
+
+  .farms-page article {
+    padding: 18px;
+  }
+}

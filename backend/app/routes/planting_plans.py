@@ -6,7 +6,7 @@ from flask import Blueprint, g, jsonify, request
 
 from app.extensions import db
 from app.models import Crop, Farm, PlantingPlan
-from app.routes.auth import login_required
+from app.routes.auth import _authenticated_user
 from sqlalchemy.exc import SQLAlchemyError
 
 bp = Blueprint("planting_plans", __name__, url_prefix="/api")
@@ -44,9 +44,17 @@ def _commit_changes():
 
 
 @bp.before_request
-@login_required
 def require_login():
-    g.user_id = g.current_user.id
+    if request.method == "OPTIONS":  #CORS preflight must not require a session
+        return None
+
+    user = _authenticated_user()
+
+    if user is None:
+        return jsonify(error="Authentication required"), 401
+    
+    g.current_user = user
+    g.user_id = user.id
 
 
 def _owned_farm(farm_id):
