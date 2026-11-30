@@ -353,7 +353,7 @@ def seed_planting_plans(farms, crops):
             "planting_date": date(2026, 3, 15),
             "expected_harvest_date": date(2026, 8, 15),
             "acreage": 2.5,
-            "status": "harvested",
+            "status": "completed",
             "notes": "Demonstration planting plan.",
         },
         {
@@ -363,7 +363,7 @@ def seed_planting_plans(farms, crops):
             "planting_date": date(2026, 3, 20),
             "expected_harvest_date": date(2026, 7, 1),
             "acreage": 1.5,
-            "status": "harvested",
+            "status": "completed",
             "notes": "Demonstration planting plan.",
         },
         {
