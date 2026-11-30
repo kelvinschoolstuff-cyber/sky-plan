@@ -26,12 +26,15 @@ from app.routes.auth import bp as auth_bp
 def create_app(test_config=None):
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    is_production = os.environ.get("APP_ENV", "").lower() == "production"
+
     app.config.update(
         SESSION_TYPE="cachelib",
         SESSION_PERMANENT=False,
         SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SAMESITE="Lax",
-        SESSION_COOKIE_SECURE=os.environ.get("APP_ENV", "").lower() == "production",
+        SESSION_COOKIE_SAMESITE="None" if is_production else "Lax",
+        SESSION_COOKIE_SECURE=is_production
     )
     if not app.config.get("SECRET_KEY"):
         app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
@@ -70,12 +73,18 @@ def create_app(test_config=None):
     bcrypt.init_app(app)
     Session(app)
 
+    cors_origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
+    deployed_frontend = os.environ.get("FRONTEND_URL")
+    if deployed_frontend:
+        cors_origins.append(deployed_frontend.rstrip("/"))
+
     CORS(
         app,
-        origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-            ],
+        origins=cors_origins,
         supports_credentials=True,
     )
 
