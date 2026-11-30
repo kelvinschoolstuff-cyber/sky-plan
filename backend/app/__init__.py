@@ -45,7 +45,13 @@ def create_app(test_config=None):
     
         database_url = app.config["SQLALCHEMY_DATABASE_URI"]
 
-        if database_url.startswith("postgres://"):
+        if database_url.startswith("postgresql+psycopg://"):
+            database_url = database_url.replace(
+                "postgresql+psycopg://",
+                "postgresql+psycopg2://",
+                1,
+            )
+        elif database_url.startswith("postgres://"):
             database_url = database_url.replace(
                 "postgres://",
                 "postgresql+psycopg2://",
@@ -58,10 +64,8 @@ def create_app(test_config=None):
                 1,
             )
 
-        app.config["SQLALCHEMY_DATABASE_URI"] = database_url
-    
-
-    
+        app.config["SQLALCHEMY_DATABASE_URI"] = database_url    
+        
     if test_config:
         app.config.update(test_config)
     if not app.config.get("SECRET_KEY"):
