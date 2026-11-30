@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: sky-plan-api
+    runtime: python
+    branch: main
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: flask --app run db upgrade && gunicorn run:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sky-plan-db
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        value: https://sky-plan-frontend.onrender.com
+
+  - type: web
+    name: sky-plan-frontend
+    runtime: static
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: sky-plan-db
+    databaseName: sky_plan
+    user: sky_plan
+    plan: free
+    ipAllowList: []

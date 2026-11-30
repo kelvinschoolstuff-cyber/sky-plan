@@ -22,6 +22,7 @@ flask-bcrypt = "*"
 flask-cors = "*"
 flask-session = "*"
 cachelib = "*"
+gunicorn = "==23.0.0"
 psycopg2-binary = "*"
 python-dotenv = "*"
 psycopg = {extras = ["binary"], version = "*"}
