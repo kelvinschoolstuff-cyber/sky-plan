@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-
 import {
   createFarm,
   deleteFarm,
   getFarms,
   updateFarm,
 } from "../services/FarmsApi";
+import "./Farms.css";
 
 const emptyForm = {
   name: "",
@@ -120,7 +120,7 @@ function Farms() {
   }
 
   return (
-    <section className="page-section">
+    <section className="page-section farms-page">
       <h2>My Farms</h2>
       <p>Manage your registered Farms.</p>
 

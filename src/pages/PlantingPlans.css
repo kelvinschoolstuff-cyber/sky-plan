@@ -1,0 +1,164 @@
+/* Planting plans page */
+.planting-plans-page {
+  padding: 28px;
+  text-align: left;
+}
+
+.planting-plans-page h2 {
+  color: #294832;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.planting-plans-page > p {
+  color: #6c786c;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.planting-plans-page h3 {
+  color: #294832;
+  font-size: 1.25rem;
+  margin: 26px 0 16px;
+}
+
+/* Forms */
+.planting-plans-page form {
+  background: #fff;
+  border: 1px solid #e5e9e1;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+}
+
+.planting-plans-page form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.planting-plans-page label {
+  color: #344635;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.planting-plans-page input,
+.planting-plans-page select,
+.planting-plans-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dce4d8;
+  border-radius: 9px;
+  background: #fafcf9;
+  color: #344635;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.planting-plans-page input:focus,
+.planting-plans-page select:focus,
+.planting-plans-page textarea:focus {
+  border-color: #64815b;
+  box-shadow: 0 0 0 3px rgba(100, 129, 91, 0.12);
+}
+
+.planting-plans-page textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.planting-plans-page form button {
+  width: fit-content;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #31583d;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planting-plans-page form button:hover {
+  background: #254631;
+}
+
+.planting-plans-page form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Planting plan cards */
+.planting-plans-page article {
+  background: #fff;
+  border: 1px solid #e5e9e1;
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+}
+
+.planting-plans-page article h4 {
+  color: #294832;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.planting-plans-page article p {
+  color: #657363;
+  line-height: 1.5;
+  margin: 9px 0;
+}
+
+.planting-plans-page article button {
+  padding: 9px 18px;
+  margin: 12px 10px 0 0;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.planting-plans-page article button:first-of-type {
+  background: #eaf0e6;
+  color: #31583d;
+}
+
+.planting-plans-page article button:first-of-type:hover {
+  background: #dce8d5;
+}
+
+.planting-plans-page article button:last-of-type {
+  background: #fce9e7;
+  color: #a33328;
+}
+
+.planting-plans-page article button:last-of-type:hover {
+  background: #f7d9d5;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .planting-plans-page {
+    padding: 16px;
+  }
+
+  .planting-plans-page form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 17px;
+  }
+
+  .planting-plans-page form button {
+    width: 100%;
+  }
+
+  .planting-plans-page article {
+    padding: 18px;
+  }
+}

@@ -7,6 +7,7 @@ import {
 } from "../services/PlantingPlansApi";
 import { getFarms } from "../services/FarmsApi";
 import { getCrops } from "../services/CropApi";
+import "./PlantingPlans.css";
 
 const PLANS_PER_PAGE = 10;
 
@@ -182,7 +183,7 @@ function PlantingPlans() {
   }
 
   return (
-    <section className="page-section">
+    <section className="page-section planting-plans-page">
       <h2>My Planting Plans</h2>
       <p>Create and manage your planting plans</p>
 

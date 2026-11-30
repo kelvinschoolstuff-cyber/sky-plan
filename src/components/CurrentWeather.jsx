@@ -24,7 +24,7 @@ function CurrentWeather({ location, weather }) {
 
         <div>
           <span>Humidity</span>
-          <h2>{current.relative_humidity}%</h2>
+          <h2>{current.relative_humidity_2m}%</h2>
         </div>
 
         <div>

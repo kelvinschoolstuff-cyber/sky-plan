@@ -1,0 +1,140 @@
+.dashboard {
+  padding: 28px;
+  text-align: left;
+}
+
+/* Welcome section */
+.dashboard-hero {
+  background: #31583d;
+  color: white;
+  padding: 42px;
+  border-radius: 18px;
+  margin-bottom: 35px;
+}
+
+.dashboard-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #d4e4cc;
+}
+
+.dashboard-hero h2 {
+  color: white;
+  font-size: 2.2rem;
+  margin: 14px 0;
+}
+
+.dashboard-hero p {
+  max-width: 650px;
+  color: #e4ece1;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.dashboard-hero-button {
+  display: inline-block;
+  background: white;
+  color: #31583d;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.dashboard-hero-button:hover {
+  background: #eaf0e6;
+}
+
+/* Introduction */
+.dashboard-intro {
+  margin-bottom: 22px;
+}
+
+.dashboard-intro h3,
+.dashboard-tips h3 {
+  color: #294832;
+  font-size: 1.4rem;
+  margin-bottom: 9px;
+}
+
+.dashboard-intro p {
+  color: #6c786c;
+  line-height: 1.6;
+}
+
+/* Navigation cards */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  background: white;
+  border: 1px solid #e5e9e1;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+}
+
+.dashboard-card h4 {
+  color: #294832;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  color: #6c786c;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.dashboard-card a {
+  color: #31583d;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.dashboard-card a:hover {
+  text-decoration: underline;
+}
+
+/* Farming reminder */
+.dashboard-tips {
+  margin-top: 32px;
+  padding: 25px;
+  background: #edf3e8;
+  border-radius: 14px;
+  border-left: 4px solid #64815b;
+}
+
+.dashboard-tips p {
+  color: #596759;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .dashboard-hero {
+    padding: 25px;
+  }
+
+  .dashboard-hero h2 {
+    font-size: 1.7rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+}
