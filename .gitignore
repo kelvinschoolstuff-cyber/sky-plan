@@ -39,3 +39,4 @@ backend/.venv/
 
 # Flask
 instance/
+.vercel
