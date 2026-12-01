@@ -30,12 +30,17 @@ def create_app(test_config=None):
     is_production = os.environ.get("APP_ENV", "").lower() == "production"
 
     app.config.update(
-        SESSION_TYPE="cachelib",
+        SESSION_TYPE="sqlalchemy" if is_production else "cachelib",
         SESSION_PERMANENT=False,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="None" if is_production else "Lax",
         SESSION_COOKIE_SECURE=is_production
     )
+    if is_production:
+        app.config.update(
+            SESSION_SQLALCHEMY=db,
+            SESSION_CLEANUP_N_REQUESTS=100,
+        )
     if not app.config.get("SECRET_KEY"):
         app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 
@@ -76,7 +81,10 @@ def create_app(test_config=None):
     if not app.config.get("SQLALCHEMY_DATABASE_URI"):
         raise RuntimeError("DATABASE_URL must be configured")
 
-    if app.config.get("SESSION_CACHELIB") is None:
+    if (
+        app.config["SESSION_TYPE"] == "cachelib"
+        and app.config.get("SESSION_CACHELIB") is None
+    ):
         cache_dir = app.config.get(
             "SESSION_CACHE_DIR",
             os.path.join(app.instance_path, "sessions"),

@@ -154,6 +154,24 @@ http://localhost:5173
 
 Keep both the backend and frontend development servers running while using the application.
 
+## Vercel Deployment
+
+The Vercel configuration deploys the Vite frontend and Flask API as separate
+services on the same domain. In production, the frontend sends its `/api`
+requests to Flask through the same-origin `/api` route.
+
+Configure these production environment variables in Vercel:
+
+- `DATABASE_URL`: PostgreSQL connection URL.
+- `SECRET_KEY`: a private, randomly generated Flask secret.
+- `APP_ENV`: set to `production` to enable secure cookies and database-backed
+  sessions.
+
+Apply the Flask-Migrate migrations to the production database before using the
+API. The general-purpose `backend/seed.py` script also creates demonstration
+user accounts with known passwords, so do not run it against a public
+production database.
+
 ## Database Models
 
 The backend uses SQLAlchemy models to manage application data.

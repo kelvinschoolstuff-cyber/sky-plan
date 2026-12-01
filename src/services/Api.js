@@ -1,12 +1,14 @@
-// The backend's session cookie is SameSite=Lax, so the browser only sends it
-// when the page and the API are on the same site. localhost and 127.0.0.1 are
-// different sites, so by default the API address uses the same host name as the
-// page: http://localhost:5173 talks to http://localhost:5000, and
-// http://127.0.0.1:5173 talks to http://127.0.0.1:5000. Set VITE_API_BASE_URL
-// in .env.local to use a different address.
+// In development the Vite server and API use the same local hostname. In
+// production, Vercel routes same-origin /api requests to Flask.
 function defaultApiBaseUrl() {
   if (typeof window === "undefined") return "http://localhost:5000";
-  return `${window.location.protocol}//${window.location.hostname}:5000`;
+
+  const { hostname, protocol } = window.location;
+  if (hostname === "localhost" || hostname === "127.0.0.1") {
+    return `${protocol}//${hostname}:5000`;
+  }
+
+  return "";
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || defaultApiBaseUrl();

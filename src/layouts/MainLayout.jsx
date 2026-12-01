@@ -1,9 +1,18 @@
 import { useState } from "react";
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import "../App.css";
 import "../pages/Auth.css";
+
+const navigation = [
+  { to: "/", label: "Overview", end: true },
+  { to: "/weather", label: "Weather" },
+  { to: "/crops", label: "Crop library" },
+  { to: "/planting-calendar", label: "Planting calendar" },
+  { to: "/farms", label: "My farms" },
+  { to: "/planting-plans", label: "Planting plans" },
+];
 
 function MainLayout() {
   const { user, isAuthenticated, loading, logout } = useAuth();
@@ -19,80 +28,64 @@ function MainLayout() {
       await logout();
       navigate("/login", { replace: true });
     } catch (err) {
-      // The server session may still be active, so stay signed in.
       setLogoutError(err.message || "Could not log out. Please try again.");
       setLoggingOut(false);
     }
   }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>AgriCast</h1>
-        <p>Agricultural Planning and Weather Advisory Platform</p>
-        <span>Kenya</span>
+    <div className="app-shell">
+      <header className="app-topbar">
+        <Link className="brand-lockup" to="/" aria-label="AgriCast overview">
+          <img src="/favicon.svg" alt="" />
+          <span>
+            <span className="brand-name">AgriCast</span>
+            <span className="brand-caption">FARM PLANNING</span>
+          </span>
+        </Link>
 
-        <nav>
-          <NavLink
-            to="/"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Dashboard
-          </NavLink>
-          <NavLink
-            to="/weather"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Weather
-          </NavLink>
-          <NavLink
-            to="/crops"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Crops
-          </NavLink>
-          <NavLink
-            to="/planting-calendar"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Planting Calendar
-          </NavLink>
-          <NavLink
-            to="/farms"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            My Farms
-          </NavLink>
-          <NavLink
-            to="/planting-plans"
-            className={({ isActive }) => (isActive ? "active" : "")}
-          >
-            Planting Plans
-          </NavLink>
+        <nav className="primary-nav" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
         {!loading && (
-          <div className="nav-account">
+          <div className="topbar-account">
             {isAuthenticated ? (
               <>
-                <p>Signed in as {user.username}</p>
+                <span className="topbar-user">
+                  <span className="topbar-avatar" aria-hidden="true">
+                    {(user?.username || "F").slice(0, 1).toUpperCase()}
+                  </span>
+                  <span>{user.username}</span>
+                </span>
                 <button
                   type="button"
                   className="nav-logout"
                   onClick={handleLogout}
                   disabled={loggingOut}
                 >
-                  {loggingOut ? "Logging out..." : "Log out"}
+                  {loggingOut ? "Signing out..." : "Sign out"}
                 </button>
               </>
             ) : (
               <>
-                <NavLink to="/login">Log in</NavLink>
-                <NavLink to="/signup">Sign up</NavLink>
+                <Link to="/login">Log in</Link>
+                <Link to="/signup" className="topbar-signup">
+                  Sign up
+                </Link>
               </>
             )}
             {logoutError && (
-              <p className="nav-error" role="alert">
+              <p className="topbar-error" role="alert">
                 {logoutError}
               </p>
             )}
@@ -100,7 +93,7 @@ function MainLayout() {
         )}
       </header>
 
-      <main>
+      <main className="app-content">
         <Outlet />
       </main>
     </div>

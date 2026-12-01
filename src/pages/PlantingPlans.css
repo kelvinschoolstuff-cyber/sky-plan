@@ -1,91 +1,101 @@
-/* Planting plans page */
 .planting-plans-page {
-  padding: 28px;
+  padding: 0;
   text-align: left;
 }
 
 .planting-plans-page h2 {
-  color: #294832;
-  font-size: 2rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  color: var(--green-950);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 3.5vw, 2.45rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
 }
 
 .planting-plans-page > p {
-  color: #6c786c;
-  line-height: 1.6;
   margin-bottom: 22px;
+  color: var(--muted);
+  line-height: 1.65;
 }
 
 .planting-plans-page h3 {
-  color: #294832;
-  font-size: 1.25rem;
-  margin: 26px 0 16px;
+  margin: 28px 0 15px;
+  color: var(--green-900);
+  font-size: 1.12rem;
+  font-weight: 700;
 }
 
-/* Forms */
 .planting-plans-page form {
-  background: #fff;
-  border: 1px solid #e5e9e1;
-  border-radius: 15px;
-  padding: 25px;
-  margin-bottom: 32px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+  gap: 18px;
+  margin-bottom: 30px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
 }
 
 .planting-plans-page form > div {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 8px;
 }
 
-.planting-plans-page label {
-  color: #344635;
-  font-size: 0.9rem;
-  font-weight: 600;
+.planting-plans-page form label {
+  color: #42584a;
+  font-size: 0.84rem;
+  font-weight: 700;
 }
 
 .planting-plans-page input,
 .planting-plans-page select,
 .planting-plans-page textarea {
   width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
-  border: 1px solid #dce4d8;
-  border-radius: 9px;
-  background: #fafcf9;
-  color: #344635;
-  font-size: 0.95rem;
-  outline: none;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #dfe4d9;
+  border-radius: 11px;
+  color: var(--ink);
+  background: #fbfcf8;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.planting-plans-page textarea {
+  min-height: 108px;
+  resize: vertical;
 }
 
 .planting-plans-page input:focus,
 .planting-plans-page select:focus,
 .planting-plans-page textarea:focus {
-  border-color: #64815b;
-  box-shadow: 0 0 0 3px rgba(100, 129, 91, 0.12);
-}
-
-.planting-plans-page textarea {
-  min-height: 100px;
-  resize: vertical;
+  border-color: #82a86e;
+  outline: 3px solid rgb(130 168 110 / 16%);
 }
 
 .planting-plans-page form button {
   width: fit-content;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 9px;
-  background: #31583d;
-  color: white;
-  font-weight: 600;
+  min-height: 43px;
+  align-self: end;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--green-800);
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
 }
 
-.planting-plans-page form button:hover {
-  background: #254631;
+.planting-plans-page form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--green-950);
 }
 
 .planting-plans-page form button:disabled {
@@ -93,40 +103,58 @@
   cursor: not-allowed;
 }
 
-/* Planting plan cards */
+.planting-plans-page form button[type="button"] {
+  color: var(--green-800);
+  background: #edf2e8;
+}
+
+.planting-plans-page form button[type="button"]:hover:not(:disabled) {
+  background: #e2ebdc;
+}
+
+.planting-plans-page > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
 .planting-plans-page article {
-  background: #fff;
-  border: 1px solid #e5e9e1;
-  border-radius: 15px;
+  min-width: 0;
+  margin: 0;
   padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(36, 75, 54, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
 }
 
 .planting-plans-page article h4 {
-  color: #294832;
-  font-size: 1.15rem;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
+  color: var(--green-900);
+  font-size: 1.1rem;
 }
 
 .planting-plans-page article p {
-  color: #657363;
-  line-height: 1.5;
   margin: 9px 0;
+  color: #657363;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .planting-plans-page article button {
-  padding: 9px 18px;
-  margin: 12px 10px 0 0;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
+  min-height: 36px;
+  margin: 12px 8px 0 0;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 150ms ease;
 }
 
 .planting-plans-page article button:first-of-type {
+  color: var(--green-800);
   background: #eaf0e6;
-  color: #31583d;
 }
 
 .planting-plans-page article button:first-of-type:hover {
@@ -134,24 +162,52 @@
 }
 
 .planting-plans-page article button:last-of-type {
-  background: #fce9e7;
-  color: #a33328;
+  color: #963c32;
+  background: #fff0ed;
 }
 
 .planting-plans-page article button:last-of-type:hover {
-  background: #f7d9d5;
+  background: #fce2de;
 }
 
-/* Responsive */
-@media (max-width: 650px) {
-  .planting-plans-page {
-    padding: 16px;
-  }
+.planting-plans-page > nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
 
+.planting-plans-page > nav button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #dfe4d9;
+  border-radius: 10px;
+  color: var(--green-800);
+  background: #f7f9f4;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.planting-plans-page > nav button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.planting-plans-page > nav span {
+  color: #657363;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 650px) {
   .planting-plans-page form {
     grid-template-columns: 1fr;
     padding: 18px;
-    gap: 17px;
+    gap: 16px;
   }
 
   .planting-plans-page form button {
@@ -160,5 +216,14 @@
 
   .planting-plans-page article {
     padding: 18px;
+  }
+
+  .planting-plans-page > nav {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .planting-plans-page > nav button {
+    padding: 0 10px;
   }
 }

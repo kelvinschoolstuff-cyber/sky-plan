@@ -1,54 +1,78 @@
-
 .forecast-section {
   margin: 24px 0;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e1e9e2;
-  border-radius: 12px;
-  color: #34463c;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
 }
 
 .forecast-section h2 {
-  margin: 0 0 16px;
-  color: #1b4332;
+  margin: 0 0 17px;
+  color: var(--green-900);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .forecast-table-wrap {
-  overflow-x: auto;
-  border: 1px solid #d5e0d7;
-  border-radius: 8px;
+  overflow: auto;
+  border: 1px solid #e3e9de;
+  border-radius: 13px;
+  background: #fffefa;
+  scrollbar-color: #b7c8b3 transparent;
 }
 
 .forecast-table {
   width: 100%;
-  border-collapse: collapse;
+  min-width: 610px;
+  border-collapse: separate;
+  border-spacing: 0;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   white-space: nowrap;
-  background: #ffffff;
 }
 
 .forecast-table th,
 .forecast-table td {
-  padding: 12px;
-  border-bottom: 1px solid #e1e9e2;
-  color: #34463c;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e9ede5;
+  color: #536454;
 }
 
 .forecast-table thead th {
-  color: #ffffff;
-  background: #1b4332;
-  font-weight: 600;
+  position: sticky;
+  top: 0;
+  color: #f9fbf6;
+  background: var(--green-800);
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.forecast-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.forecast-table thead th:last-child {
+  border-top-right-radius: 12px;
 }
 
 .forecast-table tbody th {
-  color: #1b4332;
-  background: #f0f5f0;
-  font-weight: 600;
+  color: var(--green-900);
+  background: #f5f8f1;
+  font-weight: 700;
 }
 
-.forecast-table tbody tr:hover {
-  background: #f5f8f5;
+.forecast-table tbody tr:nth-child(even) td {
+  background: #fbfcf8;
+}
+
+.forecast-table tbody tr:hover td,
+.forecast-table tbody tr:hover th {
+  background: #edf3e8;
 }
 
 .forecast-table tbody tr:last-child th,
@@ -57,64 +81,77 @@
 }
 
 .forecast-empty {
-  color: #526359;
-  padding: 12px 0;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  color: #65756a;
+  background: #f5f8f1;
 }
 
-/* Farming guidance */
-
-.guidance-disclaimer {
-  color: #526359;
-  margin: 8px 0;
-  font-size: 0.9rem;
+.guidance-disclaimer,
+.guidance-threshold-note {
+  margin: 10px 0;
+  color: #65756a;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .guidance-threshold-note {
-  color: #34463c;
-  margin: 8px 0;
-  font-size: 0.9rem;
+  padding: 12px 14px;
+  border-left: 3px solid #c9ae68;
+  border-radius: 0 10px 10px 0;
+  color: #6f623e;
+  background: #faf6e9;
 }
 
 .guidance-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
-  margin: 16px 0 0;
+  gap: 14px;
+  margin: 17px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .guidance-item {
   padding: 18px;
-  background: #f5f8f5;
-  border: 1px solid #d5e0d7;
-  border-radius: 10px;
+  border: 1px solid #e4e9df;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(226 238 217 / 40%), transparent 58%),
+    #f9faf6;
 }
 
 .guidance-item h3 {
-  margin: 0 0 10px;
-  color: #1b4332;
-  font-size: 1.05rem;
+  margin: 0 0 9px;
+  color: var(--green-900);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .guidance-item p {
-  color: #34463c;
-  line-height: 1.6;
+  margin: 0;
+  color: #536454;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 .guidance-source {
-  margin-top: 12px;
+  margin-top: 12px !important;
   overflow-wrap: anywhere;
-  color: #526359;
+  color: #748176 !important;
+  font-size: 0.8rem !important;
 }
 
 .guidance-source a {
-  color: #176b45;
-  font-weight: 600;
+  color: var(--green-800);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .guidance-source a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 600px) {
@@ -122,123 +159,16 @@
     padding: 18px 14px;
   }
 
+  .forecast-table {
+    font-size: 0.82rem;
+  }
+
   .forecast-table th,
   .forecast-table td {
-    padding: 9px;
+    padding: 10px;
   }
 
   .guidance-item {
-    padding: 14px;
-  }
-}
-
-
-
-
-
-/*
-.forecast-section {
-  margin: 24px 0;
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
-  text-align: left;
-}
-
-.forecast-section h2 {
-  margin-bottom: 12px;
-}
-
-.forecast-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.forecast-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.9rem;
-  white-space: nowrap;
-}
-
-.forecast-table th,
-.forecast-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.forecast-table thead th {
-  color: var(--text-h);
-  background: var(--social-bg);
-  font-weight: 600;
-}
-
-.forecast-table tbody tr:last-child th,
-.forecast-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.forecast-table tbody th {
-  color: var(--text-h);
-  font-weight: 500;
-}
-
-.forecast-empty {
-  padding: 12px 0;
-}
-
-.guidance-disclaimer,
-.guidance-threshold-note {
-  margin: 8px 0;
-  font-size: 0.9rem;
-}
-
-.guidance-threshold-note {
-  color: var(--text);
-}
-
-.guidance-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.guidance-item {
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.guidance-item h3 {
-  margin: 0 0 8px;
-  color: var(--text-h);
-  font-size: 1rem;
-}
-
-.guidance-item p {
-  font-size: 0.9rem;
-}
-
-.guidance-source {
-  margin-top: 10px;
-  overflow-wrap: anywhere;
-}
-
-.guidance-source a {
-  color: var(--accent);
-}
-
-@media (max-width: 600px) {
-  .forecast-section {
-    padding: 16px 0;
-  }
-
-  .forecast-table th,
-  .forecast-table td {
-    padding: 8px;
+    padding: 15px;
   }
 }

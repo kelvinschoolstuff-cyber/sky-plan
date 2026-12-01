@@ -227,6 +227,35 @@ def test_session_cookie_security_and_credentialed_cors(client):
     assert response.headers["Access-Control-Allow-Credentials"] == "true"
 
 
+def test_production_sessions_are_stored_in_the_database(monkeypatch, tmp_path):
+    monkeypatch.setenv("APP_ENV", "production")
+    production_app = create_app(
+        {
+            "TESTING": True,
+            "SECRET_KEY": "test-secret-key",
+            "SQLALCHEMY_DATABASE_URI": f"sqlite:///{tmp_path / 'production.sqlite3'}",
+            "SESSION_COOKIE_SECURE": False,
+        }
+    )
+    production_client = production_app.test_client()
+
+    with production_app.app_context():
+        db.create_all()
+
+    try:
+        assert signup(production_client).status_code == 201
+        assert login(production_client).status_code == 200
+        assert production_client.get("/api/check_session").json["authenticated"]
+
+        with production_app.app_context():
+            session_model = production_app.session_interface.sql_session_model
+            assert session_model.query.count() == 1
+    finally:
+        with production_app.app_context():
+            db.session.remove()
+            db.drop_all()
+
+
 def test_cors_does_not_allow_unconfigured_origins(client):
     response = client.get(
         "/api/check_session",

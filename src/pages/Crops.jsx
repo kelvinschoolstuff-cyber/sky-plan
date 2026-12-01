@@ -10,7 +10,7 @@ const cropImages = {
   sorghum:
     "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
   "green grams":
-    "https://images.unsplash.com/photo-1599845207920-9f5e9f0e5c0c?auto=format&fit=crop&w=900&q=80",
+    "https://plus.unsplash.com/premium_photo-1726729279950-224b83ae7a75?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   "irish potatoes":
     "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80",
 };
@@ -87,6 +87,7 @@ function Crops() {
                     />
                   ) : null}
                   <div className="crop-image-overlay" />
+                  <span className="crop-card-kicker">GROWING GUIDE</span>
                   <h3>{crop.name}</h3>
                 </div>
 
@@ -96,8 +97,10 @@ function Crops() {
                   )}
 
                   <div className="crop-details">
-                    <div className="crop-detail">
-                      <span className="crop-detail-icon">⏱</span>
+                    <div className="crop-detail crop-detail-duration">
+                      <span className="crop-detail-icon" aria-hidden="true">
+                        ◷
+                      </span>
                       <div>
                         <span className="crop-detail-label">
                           Growing duration
@@ -107,7 +110,9 @@ function Crops() {
                     </div>
 
                     <div className="crop-detail">
-                      <span className="crop-detail-icon">🌡</span>
+                      <span className="crop-detail-icon" aria-hidden="true">
+                        °C
+                      </span>
                       <div>
                         <span className="crop-detail-label">Temperature</span>
                         <p>{crop.suitable_temperature || "Not available"}</p>
@@ -115,7 +120,9 @@ function Crops() {
                     </div>
 
                     <div className="crop-detail">
-                      <span className="crop-detail-icon">🌧</span>
+                      <span className="crop-detail-icon" aria-hidden="true">
+                        %
+                      </span>
                       <div>
                         <span className="crop-detail-label">Rainfall</span>
                         <p>{crop.rainfall_requirements || "Not available"}</p>
@@ -123,29 +130,49 @@ function Crops() {
                     </div>
 
                     <div className="crop-detail">
-                      <span className="crop-detail-icon">🌱</span>
+                      <span className="crop-detail-icon" aria-hidden="true">
+                        ◌
+                      </span>
                       <div>
                         <span className="crop-detail-label">Soil</span>
                         <p>{crop.soil_requirements || "Not available"}</p>
                       </div>
                     </div>
-
-                    <div className="crop-detail">
-                      <span className="crop-detail-icon">💧</span>
-                      <div>
-                        <span className="crop-detail-label">Water</span>
-                        <p>{crop.water_requirements || "Not available"}</p>
-                      </div>
-                    </div>
-
-                    <div className="crop-detail crop-management">
-                      <span className="crop-detail-icon">🌾</span>
-                      <div>
-                        <span className="crop-detail-label">Management</span>
-                        <p>{crop.management_practices || "Not available"}</p>
-                      </div>
-                    </div>
                   </div>
+
+                  <details className="crop-more">
+                    <summary>
+                      More growing requirements
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <div className="crop-more-grid">
+                      <div className="crop-detail">
+                        <span className="crop-detail-icon" aria-hidden="true">
+                          ~
+                        </span>
+                        <div>
+                          <span className="crop-detail-label">
+                            Water needs
+                          </span>
+                          <p>{crop.water_requirements || "Not available"}</p>
+                        </div>
+                      </div>
+
+                      <div className="crop-detail crop-management">
+                        <span className="crop-detail-icon" aria-hidden="true">
+                          +
+                        </span>
+                        <div>
+                          <span className="crop-detail-label">
+                            Management
+                          </span>
+                          <p>
+                            {crop.management_practices || "Not available"}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
 
                   {crop.disclaimer && (
                     <p className="crop-disclaimer">{crop.disclaimer}</p>
